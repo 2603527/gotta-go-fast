@@ -1,58 +1,87 @@
 
-using Unity.VisualScripting;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class InfiniteBackground : MonoBehaviour
 {
-    public Transform player;
-    public Transform background1;
-    public Transform background2;
-
-    private float backgroundWidth;
-
-    private Camera mainCamera;
-
+    public Camera camera;
+    public PlayerConfig player;
+    public GameObject bgObject;
+    public float cameraBuffer = 15f;
+    // Percentage chance of deleting all unused backgrounds per frame
+    public float purgeLottery = 2f;
+    private List<GameObject> backgrounds = new List<GameObject>();
+    private float bgWidth;
+    private float bgY;
     void Start()
     {
-        mainCamera = Camera.main;
-
-        backgroundWidth = background1.GetComponent<SpriteRenderer>().bounds.size.x;
+        bgWidth = bgObject.GetComponent<SpriteRenderer>().bounds.size.x;
+        bgY = player.startPos.y;
     }
 
     void Update()
     {
-        float cameraWidth =
-            mainCamera.orthographicSize *
-            mainCamera.aspect * 2f;
+        float cameraX = camera.transform.position.x;
+        float cameraSize = camera.orthographicSize * 2 * camera.aspect;
 
-        // Find the leftmost and rightmost backgrounds
-        Transform left = background1.position.x <
-                         background2.position.x
-                         ? background1 : background2;
+        float cameraLeft = cameraX - cameraSize / 2;
+        float cameraRight = cameraX + cameraSize / 2;
 
-        Transform right = left == background1
-                          ? background2 : background1;
-
-        // Player moves right
-        if (player.position.x - cameraWidth / 2 >
-            left.position.x + backgroundWidth / 2)
+        // Purge unused backgrounds
+        if (Random.Range(0, 100) <= purgeLottery)
         {
-            left.position = new Vector3(
-                right.position.x + backgroundWidth,
-                left.position.y,
-                left.position.z
-            );
+            for (int i = backgrounds.Count - 1; i >= 0; i--)
+            {
+                GameObject background = backgrounds[i];
+
+                // Check if the background is no longer visible in the camera
+                bool outOfCamera = background.transform.position.x - (bgWidth / 2) > cameraRight || background.transform.position.x + (bgWidth / 2) < cameraLeft;
+
+                if (outOfCamera)
+                {
+                    Destroy(background);
+                    backgrounds.RemoveAt(i);
+                }
+            }
         }
 
-        // Player moves left
-        if (player.position.x + cameraWidth / 2 <
-            right.position.x - backgroundWidth / 2)
+        // Check that the current background extends to the end of the camera 
+        bool leftCover = false;
+        bool rightCover = false;
+
+        foreach (GameObject background in backgrounds)
         {
-            right.position = new Vector3(
-                left.position.x - backgroundWidth,
-                right.position.y,
-                right.position.z
-            );
+            // Check if the background extends the full length of the camera
+            if (leftCover == false) leftCover = background.transform.position.x + (bgWidth / 2) >= cameraX + cameraBuffer;
+            if (rightCover == false) rightCover = background.transform.position.x - (bgWidth / 2) <= cameraX + cameraBuffer;
+        }
+
+        Debug.Log("Left cover: " + leftCover);
+        Debug.Log("right cover: " + rightCover);
+
+        if (!leftCover || !rightCover)
+        {
+            // Create a new background starting at the camera's X position
+            GameObject background = Instantiate(bgObject);
+
+            if (!leftCover)
+            {
+                background.transform.position = new Vector3(
+                    cameraX + (bgWidth / 2),
+                    bgY,
+                    player.transform.position.z
+                );
+            }
+            else
+            {
+                background.transform.position = new Vector3(
+                    cameraX - bgWidth,
+                    bgY,
+                    player.transform.position.z
+                );
+            }
+
+            backgrounds.Add(background);
         }
     }
 }

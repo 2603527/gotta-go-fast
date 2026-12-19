@@ -6,11 +6,11 @@ public class CameraFollow : MonoBehaviour
     public Camera mainCamera;
     public Transform player;
     public float smoothSpeed = 10f;
-    public Vector3 offset = new Vector3(0, 0, -1);
+    public Vector3 offset = new Vector3(0, 0.5f, -1);
 
     public float normalZoom = 5f;
-    public float playerZoom = 2f;
-    public float zoomSpeed = 10f; 
+    public float playerZoom = 3f;
+    public float zoomSpeed = 10f;
     public float zoomDistance = 5f;
 
 

@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
     public Sprite runSprite2;
     public Sprite runSprite3;
     public Sprite jumpSprite;
-    public int changeSpriteInterval = 5;
+    public int changeSpriteInterval = 20;
     private SpriteRenderer sprite;
     private Rigidbody2D rb;
     private Collider2D playerCollider;

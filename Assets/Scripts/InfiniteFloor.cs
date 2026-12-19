@@ -1,71 +1,91 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class InfiniteFloor : MonoBehaviour
 {
-    public Transform player;
-    public Transform floor1;
-    public Transform floor2;
-
-    public float cameraBuffer = 2f;
-
+    public Camera camera;
+    public PlayerConfig player;
+    public GameObject upper;
+    public Sprite lower;
+    public float cameraBuffer = 15f;
+    // Percentage chance of deleting all unused floors per frame
+    public float purgeLottery = 2f;
+    private List<GameObject> floors = new List<GameObject>();
     private float floorWidth;
     private float floorY;
 
-    private Camera mainCamera;
 
     void Start()
     {
-        mainCamera = Camera.main;
-
-        floorWidth = floor1.GetComponent<SpriteRenderer>()
-                           .bounds.size.x;
-
-        floorY = floor1.position.y;
+        floorWidth = upper.GetComponent<SpriteRenderer>().bounds.size.x;
+        floorY = player.startPos.y;
     }
 
     void Update()
     {
-        float cameraHalfWidth =
-            mainCamera.orthographicSize *
-            mainCamera.aspect;
+        float cameraX = camera.transform.position.x;
+        float cameraSize = camera.orthographicSize * 2 * camera.aspect;
 
-        float cameraLeft =
-            mainCamera.transform.position.x - cameraHalfWidth;
+        float cameraLeft = cameraX - cameraSize / 2;
+        float cameraRight = cameraX + cameraSize / 2;
 
-        float cameraRight =
-            mainCamera.transform.position.x + cameraHalfWidth;
-
-        // Find leftmost and rightmost floors
-        Transform left = floor1.position.x <
-                         floor2.position.x
-                         ? floor1 : floor2;
-
-        Transform right = left == floor1
-                          ? floor2 : floor1;
-
-        // Reposition left floor only when completely
-        // outside the camera's left edge + buffer
-        if (left.position.x + floorWidth / 2 <
-            cameraLeft - cameraBuffer)
+        // Purge unused floors
+        if (Random.Range(0, 100) <= purgeLottery)
         {
-            left.position = new Vector3(
-                right.position.x + floorWidth,
-                floorY,
-                left.position.z
-            );
+            for (int i = floors.Count - 1; i >= 0; i--)
+            {
+                GameObject floor = floors[i];
+
+                // Check if the floor is no longer visible in the camera
+                bool outOfCamera = floor.transform.position.x - (floorWidth / 2) > cameraRight || floor.transform.position.x + (floorWidth / 2) < cameraLeft;
+
+                if (outOfCamera)
+                {
+                    Destroy(floor);
+                    floors.RemoveAt(i);
+                }
+            }
         }
 
-        // Reposition right floor only when completely
-        // outside the camera's right edge + buffer
-        if (right.position.x - floorWidth / 2 >
-            cameraRight + cameraBuffer)
+        // Check that the current floor extends to the end of the camera 
+        bool leftCover = false;
+        bool rightCover = false;
+
+        foreach (GameObject floor in floors)
         {
-            right.position = new Vector3(
-                left.position.x - floorWidth,
-                floorY,
-                right.position.z
-            );
+            // Check if the floor extends the full length of the camera
+            float floorLeft = floor.transform.position.x - (floorWidth / 2);
+            float floorRight = floor.transform.position.x + (floorWidth / 2);
+
+            if (floorLeft <= cameraLeft && floorRight >= cameraLeft) leftCover = true;
+
+            if (floorLeft <= cameraRight && floorRight >= cameraRight) rightCover = true;
+        }
+
+        if (!leftCover || !rightCover)
+        {
+            // Create a new floor starting at the camera's X position
+            GameObject floor = Instantiate(upper);
+
+            if (!leftCover)
+            {
+                floor.transform.position = new Vector3(
+                    cameraX,
+                    floorY,
+                    player.transform.position.z
+                );
+            }
+            else
+            {
+                floor.transform.position = new Vector3(
+                    cameraX - floorWidth,
+                    floorY,
+                    player.transform.position.z
+                );
+            }
+
+            floors.Add(floor);
         }
     }
 }
