@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class InfiniteScroller : MonoBehaviour
@@ -58,27 +59,41 @@ public class InfiniteScroller : MonoBehaviour
 
         if (!leftCover || !rightCover)
         {
-            // Create a new obj starting at the camera's X position
-            GameObject obj = Instantiate(prefab);
-
-            if (!leftCover)
+            if (objects.Count == 0)
             {
-                obj.transform.position = new Vector3(
-                    cameraX,
-                    posY,
-                    player.transform.position.z
-                );
+                GameObject obj = Instantiate(prefab);
+                obj.transform.position = new Vector3(cameraX, posY, player.transform.position.z);
+                objects.Add(obj);
             }
             else
             {
-                obj.transform.position = new Vector3(
-                    cameraX,
-                    posY,
-                    player.transform.position.z
-                );
+                float leftmostX = objects.Min(o => o.transform.position.x);
+                float rightmostX = objects.Max(o => o.transform.position.x);
+
+                float leftEdge = leftmostX - prefabWidth / 2f;
+                float rightEdge = rightmostX + prefabWidth / 2f;
+
+                bool coversLeft = leftEdge <= cameraLeft - cameraBuffer;
+                bool coversRight = rightEdge >= cameraRight + cameraBuffer;
+
+                if (!coversLeft || !coversRight)
+                {
+                    GameObject obj = Instantiate(prefab);
+
+                    float newX = !coversLeft
+                        ? leftmostX - prefabWidth
+                        : rightmostX + prefabWidth;
+
+                    obj.transform.position = new Vector3(
+                        newX,
+                        posY,
+                        player.transform.position.z
+                    );
+
+                    objects.Add(obj);
+                }
             }
 
-            objects.Add(obj);
         }
     }
 }

@@ -5,29 +5,29 @@ using System.Linq;
 using UnityEngine;
 
 // In order of priority
-public enum PlayerSpriteState { Idle, Run, Jump, Attack, Die }
+public enum SpriteState { Idle, Run, Jump, Attack, Die }
 
-public class PlayerSprite : MonoBehaviour
+public class SpriteManager : MonoBehaviour
 {
-    public List<PlayerSpriteSet> spriteSets = new List<PlayerSpriteSet>();
+    public List<SpriteSet> spriteSets = new List<SpriteSet>();
 
     // Which set to play for the current state
     private int setIndex = 0;
 
-    // State the player must be in to relinquish once animation ends
-    private PlayerSpriteState? relinquishFor;
-    // State player must be in to freeze
-    private PlayerSpriteState? frozenFor;
-    // State player must be in to freeze once animation ends
-    private PlayerSpriteState? shouldFreezeFor;
+    // State object must be in to relinquish once animation ends
+    private SpriteState? relinquishFor;
+    // State object must be in to freeze
+    private SpriteState? frozenFor;
+    // State object must be in to freeze once animation ends
+    private SpriteState? shouldFreezeFor;
     private bool frozen = false;
     private bool shouldFreeze = false;
     private int spriteIndex = 0;
     // Current anim state
-    private PlayerSpriteState state;
+    private SpriteState state;
     private SpriteRenderer sprite;
     // States that should be overriden if they are the current state
-    private List<PlayerSpriteState> relinquishedStates = new List<PlayerSpriteState>();
+    private List<SpriteState> relinquishedStates = new List<SpriteState>();
     // Infinite loop for setting the current sprite
     private Coroutine coroutine;
 
@@ -38,53 +38,71 @@ public class PlayerSprite : MonoBehaviour
         coroutine = StartCoroutine(SetSpritesInternal());
     }
 
-    PlayerSpriteSet SpriteSet(PlayerSpriteState s, int idx)
+    SpriteSet SpriteSet(SpriteState s, int idx)
     {
-        return spriteSets.Where(i => i.state == s && i.index == idx).ToList().First();
+        List<SpriteSet> sets = spriteSets.Where(i => i.state == s).ToList();
+        SpriteSet result = sets.ElementAt(idx == 0 ? idx : idx % sets.Count);
+        if (result == null) return sets.First();
+        else return result;
     }
 
-    public bool Is(PlayerSpriteState s)
+    public bool Is(SpriteState s)
     {
         return s == state;
     }
-    public void Override(PlayerSpriteState trample, PlayerSpriteState target, float timeout = 0f)
+    public void Override(SpriteState trample, SpriteState target, float timeout = 0f)
     {
         SetState(target, timeout, trample == state);
     }
     public void Running(float timeout = 0f)
     {
-        SetState(PlayerSpriteState.Run, timeout);
+        SetState(SpriteState.Run, timeout);
     }
     public void Attacking(float timeout = 0f)
     {
-        SetState(PlayerSpriteState.Attack, timeout);
+        SetState(SpriteState.Attack, timeout);
     }
     public void Die(float timeout = 0f)
     {
-        SetState(PlayerSpriteState.Die, timeout);
+        SetState(SpriteState.Die, timeout);
     }
     public void Idle(float timeout = 0f)
     {
-        SetState(PlayerSpriteState.Idle, timeout);
+        SetState(SpriteState.Idle, timeout);
     }
     public void Jumping(float timeout = 0f)
     {
-        SetState(PlayerSpriteState.Jump, timeout);
+        SetState(SpriteState.Jump, timeout);
+    }
+
+    public float SpriteProgression()
+    {
+        return (spriteIndex + 1) / SpriteSet(state, setIndex).sprites.Count;
+    }
+
+    public void NextSet()
+    {
+        setIndex++;
+    }
+
+    public float AnimDuration()
+    {
+        return SpriteSet(state, setIndex).duration;
     }
 
     // Relinquish once the animation has played once
-    public void RelinquishOnce(PlayerSpriteState s)
+    public void RelinquishOnce(SpriteState s)
     {
         relinquishFor = s;
     }
 
     // Freeze once the animation has played once
-    public void FreezeOnceFor(PlayerSpriteState s)
+    public void FreezeOnceFor(SpriteState s)
     {
         shouldFreeze = true;
         shouldFreezeFor = s;
     }
-    public void UnfreezeFor(PlayerSpriteState s)
+    public void UnfreezeFor(SpriteState s)
     {
         if (frozenFor == s && frozen)
         {
@@ -92,7 +110,7 @@ public class PlayerSprite : MonoBehaviour
             frozen = false;
         }
     }
-    public void FreezeFor(PlayerSpriteState s)
+    public void FreezeFor(SpriteState s)
     {
         if (s == state)
         {
@@ -104,7 +122,7 @@ public class PlayerSprite : MonoBehaviour
     {
         frozen = false;
     }
-    public void Relinquish(PlayerSpriteState s)
+    public void Relinquish(SpriteState s)
     {
         if (relinquishedStates.IndexOf(s) == -1)
         {
@@ -112,7 +130,7 @@ public class PlayerSprite : MonoBehaviour
         }
     }
 
-    IEnumerator SetState_(PlayerSpriteState s, float timeout = 0f, bool force = false)
+    IEnumerator SetState_(SpriteState s, float timeout = 0f, bool force = false)
     {
         Debug.Log("State: " + state);
 
@@ -132,7 +150,7 @@ public class PlayerSprite : MonoBehaviour
         }
     }
 
-    void SetState(PlayerSpriteState s, float timeout = 0f, bool force = false)
+    void SetState(SpriteState s, float timeout = 0f, bool force = false)
     {
         StartCoroutine(SetState_(s, timeout, force));
     }
@@ -141,7 +159,7 @@ public class PlayerSprite : MonoBehaviour
     {
         while (true)
         {
-            PlayerSpriteSet set = SpriteSet(state, setIndex);
+            SpriteSet set = SpriteSet(state, setIndex);
 
             // Loop through sprites for animation effect
             List<Sprite> sprites = set.sprites;

@@ -23,4 +23,9 @@ public class CameraConfig : MonoBehaviour
         float cameraSize = self.orthographicSize * 2 * self.aspect;
         return cameraX - cameraSize / 2;
     }
+
+    public float Size()
+    {
+        return self.orthographicSize * 2 * self.aspect;
+    }
 }

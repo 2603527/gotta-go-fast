@@ -1,49 +1,57 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 using System.Linq;
 
 public class PropManager : MonoBehaviour
 {
-    public Camera camera;
+    public CameraConfig camera;
     public List<Sprite> props = new List<Sprite>();
     private List<GameObject> created = new List<GameObject>();
-    private int lastCreated = -1;
-    private int[] intervalRange = { 10, 20 };
+    private float[] secondsBetweenSpawn = { 0.8f, 2 };
     public PlayerConfig player;
-    private int frames;
+    public Vector3 scale = new Vector3(0f, 0f, 0f);
+    private Coroutine coroutine;
     void Start()
     {
-
+        coroutine = StartCoroutine(SpawnProps());
     }
 
-    void Update()
+    IEnumerator SpawnProps()
     {
-        float cameraX = camera.transform.position.x;
-        float cameraSize = camera.orthographicSize * 2 * camera.aspect;
-        float cameraRight = cameraX + cameraSize / 2;
-
-        frames++;
-        if (props.Count == 0 || !player) return;
-
-        if (lastCreated == -1 || ((frames - lastCreated) / 60) >= Random.Range(intervalRange[0], intervalRange[1]))
+        while (true)
         {
+            if (props.Count == 0 || !player) yield return 0;
+
             Sprite sprite = props[Random.Range(0, props.Count)];
             GameObject prop = new GameObject("prop-" + created.Count);
+
+            prop.transform.localScale += scale;
             prop.AddComponent<SpriteRenderer>();
             prop.GetComponent<SpriteRenderer>().sprite = sprite;
             prop.GetComponent<SpriteRenderer>().sortingOrder = -1;
 
-            created.Append(Instantiate(prop, new Vector3(cameraRight + Random.Range(0, 20), player.startPos.y, 0f), Quaternion.identity));
+            float groundY = player.startPos.y;
+            prop.transform.position = new Vector3(
+                camera.RightPos() - prop.GetComponent<SpriteRenderer>().bounds.min.x,
+                groundY,
+                0f
+            );
 
-            lastCreated = frames;
-        }
+            // Move the prop so the bottom of its world-space bounds sits at groundY.
+            prop.transform.position += Vector3.up * (groundY - (float)(prop.GetComponent<SpriteRenderer>().bounds.min.y / 1.5));
 
-        // Remove oldest prop once past 10
-        if (created.Count >= 10)
-        {
-            GameObject doomed = created[created.Count - 1];
-            Destroy(doomed);
-            created.RemoveAt(created.Count - 1);
+            created.Add(prop);
+
+            // Remove oldest prop once past 10
+            if (created.Count >= 10)
+            {
+                GameObject doomed = created[0];
+                Destroy(doomed);
+                created.RemoveAt(0);
+            }
+
+            yield return new WaitForSeconds(Random.Range(secondsBetweenSpawn[0], secondsBetweenSpawn[1]));
         }
     }
 }

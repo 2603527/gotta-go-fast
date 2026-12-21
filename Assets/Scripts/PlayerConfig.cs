@@ -1,20 +1,27 @@
 using UnityEngine;
 
+[RequireComponent(typeof(HealthManager))]
+[RequireComponent(typeof(PlayerCombat))]
+[RequireComponent(typeof(SpriteManager))]
 public class PlayerConfig : MonoBehaviour
 {
     public Vector3 startPos = new Vector3(0, 0, 0);
-    public PlayerSprite sprite;
+    public SpriteManager sprite;
+    public HealthManager health;
+    public PlayerCombat combat;
     private bool isDead = false;
-    public float health = 100f;
-
+    
     void Start()
     {
-        transform.position = startPos + new Vector3(0, 3, 0);
+        sprite = GetComponent<SpriteManager>();
+        health = GetComponent<HealthManager>();
+        combat = GetComponent<PlayerCombat>();
+        transform.position = startPos + new Vector3(0, 2, 0);
     }
 
     void Update()
     {
-
+        if (health.IsDead()) Die();
     }
 
     public void Die()
@@ -23,6 +30,8 @@ public class PlayerConfig : MonoBehaviour
 
         isDead = true;
         sprite.Die();
+        // Only play death anim once
+        sprite.FreezeOnceFor(SpriteState.Die);
     }
 
     public bool IsDead()

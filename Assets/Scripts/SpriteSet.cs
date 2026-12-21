@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerSpriteSet : MonoBehaviour
+public class SpriteSet : MonoBehaviour
 {
     public int index = 0;
-    public PlayerSpriteState state;
+    public SpriteState state;
     public List<Sprite> sprites = new List<Sprite>();
     public float duration = 0f;
 }

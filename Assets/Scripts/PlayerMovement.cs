@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
     private float jumpHeight = 5f;
     private float moveSpeed = 5f;
     public PlayerConfig player;
-    public PlayerSprite sprite;
+    public SpriteManager sprite;
     private Rigidbody2D rb;
     private Collider2D playerCollider;
     void Start()
@@ -75,18 +75,18 @@ public class PlayerMovement : MonoBehaviour
 
         if (grounded())
         {
-            sprite.Relinquish(PlayerSpriteState.Jump);
-            sprite.UnfreezeFor(PlayerSpriteState.Jump);
+            sprite.Relinquish(SpriteState.Jump);
+            sprite.UnfreezeFor(SpriteState.Jump);
         }
         else
         {
             sprite.Jumping();
 
             // Only play animation once
-            sprite.FreezeOnceFor(PlayerSpriteState.Jump);
+            sprite.FreezeOnceFor(SpriteState.Jump);
         }
 
-        if (!movingX) sprite.Relinquish(PlayerSpriteState.Run);
+        if (!movingX) sprite.Relinquish(SpriteState.Run);
         else sprite.Running();
 
         if (grounded() && !movingX) sprite.Idle();
