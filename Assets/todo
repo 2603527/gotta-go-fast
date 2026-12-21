@@ -1,0 +1,8 @@
+- add sfx when player attacks
+- add sfx when player is hit
+- add state for when player is hit
+
+player sfx:
+- sword swing (DONE)
+- hurt
+- death

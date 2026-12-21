@@ -3,15 +3,20 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(SpriteManager))]
 [RequireComponent(typeof(StatsManager))]
+[RequireComponent(typeof(AudioSource))]
 public class PlayerCombat : MonoBehaviour
 {
+    public AudioClip atkSfx;
     private SpriteManager sprite;
     private StatsManager stats;
     public float atkDamage = 10f;
     public float atkDist = 0.5f;
+    private int killCount = 0;
+    private AudioSource audio;
 
     void Awake()
     {
+        audio = GetComponent<AudioSource>();
         sprite = GetComponent<SpriteManager>();
         stats = GetComponent<StatsManager>();
     }
@@ -26,28 +31,26 @@ public class PlayerCombat : MonoBehaviour
             sprite.Attacking();
             sprite.RelinquishOnce(SpriteState.Attack);
             sprite.NextSet();
+
+            if (atkSfx) audio.PlayOneShot(atkSfx);
         }
 
-        int kills = 0;
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject enemy in enemies)
         {
-            // Set killcount
-            if (enemy.GetComponent<EnemyLogic>().IsDead())
-            {
-                kills++;
-                continue;
-            }
-            ;
+            HealthManager enemyHp = enemy.GetComponent<HealthManager>();
 
             // Damage any nearby enemies during attack animation midpooint
             float dist = Vector3.Distance(sprite.transform.position, enemy.transform.position);
             if (sprite.Is(SpriteState.Attack) && sprite.SpriteProgression() >= 0.5 && dist <= atkDist)
             {
-                enemy.GetComponent<HealthManager>().Damage(atkDamage);
+                enemyHp.Damage(atkDamage);
             }
+
+            // Add to killcount if died
+            if (enemyHp.IsDead()) killCount++;
         }
 
-        stats.SetStat(PlayerStat.Kills, kills.ToString());
+        stats.SetStat(PlayerStat.Kills, killCount);
     }
 }

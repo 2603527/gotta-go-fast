@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 
 // In order of priority
-public enum SpriteState { Idle, Run, Jump, Attack, Die }
+public enum SpriteState { Idle, Run, Jump, Attack, Hurt, Die }
 
 public class SpriteManager : MonoBehaviour
 {
@@ -14,6 +14,9 @@ public class SpriteManager : MonoBehaviour
     // Which set to play for the current state
     private int setIndex = 0;
 
+    // Interrupt current state with sprite from another state
+    private SpriteState? injected;
+    private int injectFrames = -1;
     // State object must be in to relinquish once animation ends
     private SpriteState? relinquishFor;
     // State object must be in to freeze
@@ -58,6 +61,10 @@ public class SpriteManager : MonoBehaviour
     {
         SetState(SpriteState.Run, timeout);
     }
+    public void Hurt(float timeout = 0f)
+    {
+        SetState(SpriteState.Hurt, timeout);
+    }
     public void Attacking(float timeout = 0f)
     {
         SetState(SpriteState.Attack, timeout);
@@ -91,11 +98,18 @@ public class SpriteManager : MonoBehaviour
     }
 
     // Relinquish once the animation has played once
-    public void RelinquishOnce(SpriteState s)
+    public void RelinquishOnce(SpriteState s, bool checkEquivalence = false)
     {
-        relinquishFor = s;
+        if (s == state || !checkEquivalence)
+        {
+            relinquishFor = s;
+        }
     }
-
+    public void Inject(SpriteState s, int frames = 1)
+    {
+        injected = s;
+        injectFrames = frames;
+    }
     // Freeze once the animation has played once
     public void FreezeOnceFor(SpriteState s)
     {
@@ -159,15 +173,21 @@ public class SpriteManager : MonoBehaviour
     {
         while (true)
         {
+            if (injected != null && injectFrames <= 0) injected = null;
+
             SpriteSet set = SpriteSet(state, setIndex);
 
             // Loop through sprites for animation effect
             List<Sprite> sprites = set.sprites;
             float duration = set.duration;
 
+            Sprite newSprite;
+            if (injected != null) newSprite = SpriteSet(injected ?? state, 0).sprites.First();
+            else newSprite = sprites[spriteIndex == 0 ? spriteIndex : spriteIndex % sprites.Count];
+
             if (!frozen || frozenFor != state)
             {
-                if (sprites.Count > 0) sprite.sprite = sprites[spriteIndex == 0 ? spriteIndex : spriteIndex % sprites.Count];
+                if (sprites.Count > 0) sprite.sprite = newSprite;
                 spriteIndex++;
             }
 
@@ -176,6 +196,9 @@ public class SpriteManager : MonoBehaviour
 
             // Call animation end hook
             if (spriteIndex >= sprites.Count) OnAnimationEnd();
+
+            // Reduce injection duration
+            if (injectFrames >= 0) injectFrames--;
         }
     }
 

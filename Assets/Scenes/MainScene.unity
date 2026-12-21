@@ -314,8 +314,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -172.4, y: 229.3}
-  m_SizeDelta: {x: 14.2441, y: 16.8421}
+  m_AnchoredPosition: {x: -153.3, y: 229.3}
+  m_SizeDelta: {x: 31.0322, y: 16.842}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &175771771
 MonoBehaviour:
@@ -446,6 +446,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1460450429}
   - {fileID: 1068410863}
   - {fileID: 315773892}
   - {fileID: 1760948655}
@@ -645,7 +646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 1
-  state: 3
+  state: 4
   sprites:
   - {fileID: 1933053002013764384, guid: 11362f0f98eb15d4ab3e82e369d8e57d, type: 3}
   - {fileID: -8456615587874987067, guid: 11362f0f98eb15d4ab3e82e369d8e57d, type: 3}
@@ -688,7 +689,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -194.16583, y: 229.30124}
+  m_AnchoredPosition: {x: -183.45988, y: 229.30121}
   m_SizeDelta: {x: 17.9526, y: 20.884}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &331745988
@@ -774,7 +775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 4
+  state: 5
   sprites:
   - {fileID: 555109730677885693, guid: ff24450b0114c5c45b833381cb209c08, type: 3}
   - {fileID: 2319290710629780962, guid: ff24450b0114c5c45b833381cb209c08, type: 3}
@@ -796,6 +797,7 @@ GameObject:
   - component: {fileID: 354201422}
   - component: {fileID: 354201421}
   - component: {fileID: 354201426}
+  - component: {fileID: 354201427}
   m_Layer: 7
   m_Name: Golem
   m_TagString: Enemy
@@ -857,6 +859,7 @@ MonoBehaviour:
   - {fileID: 44949900}
   - {fileID: 1562168049}
   - {fileID: 1831316407}
+  - {fileID: 475737937}
 --- !u!61 &354201423
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1002,11 +1005,110 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4273004b00dca2d4e972130ff8b1d595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  hurtSfx: {fileID: 8300000, guid: ad7382498f6fe2540a46bf97634f70ec, type: 3}
+  deathSfx: {fileID: 0}
   currentHealth: 100
   maxHealth: 100
   iframesDurationMs: 500
   defense: 10
   healthBar: {fileID: 992307414}
+--- !u!82 &354201427
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354201419}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.52
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &409303743
 GameObject:
   m_ObjectHideFlags: 0
@@ -1041,7 +1143,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -151.2, y: 229.30124}
+  m_AnchoredPosition: {x: -123.773834, y: 230.40121}
   m_SizeDelta: {x: 20.8843, y: 20.884}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &409303745
@@ -1166,8 +1268,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -212.6, y: 228.6}
-  m_SizeDelta: {x: 14.2441, y: 16.8421}
+  m_AnchoredPosition: {x: -204.48575, y: 228.95001}
+  m_SizeDelta: {x: 30.4726, y: 16.142}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &441105660
 MonoBehaviour:
@@ -1344,6 +1446,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 441834870}
   m_CullTransparentMesh: 1
+--- !u!1 &475737935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 475737936}
+  - component: {fileID: 475737937}
+  m_Layer: 7
+  m_Name: Hurt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &475737936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475737935}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.44000244, y: -0.0030517578, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 778851292}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &475737937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475737935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e5a4eda7b7187f4eb9f8dfb921a5dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
+  index: 0
+  state: 3
+  sprites:
+  - {fileID: -5985867677779041342, guid: 8d0b28e7da99c4d4c8180ae0bc79c44a, type: 3}
+  duration: 0.1
 --- !u!1 &528058399
 GameObject:
   m_ObjectHideFlags: 0
@@ -1620,6 +1771,7 @@ GameObject:
   - component: {fileID: 580749963}
   - component: {fileID: 580749962}
   - component: {fileID: 580749968}
+  - component: {fileID: 580749969}
   m_Layer: 7
   m_Name: Demon
   m_TagString: Enemy
@@ -1665,6 +1817,7 @@ MonoBehaviour:
   - {fileID: 1638324041}
   - {fileID: 619600084}
   - {fileID: 345136689}
+  - {fileID: 1922354433}
 --- !u!61 &580749964
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1827,11 +1980,110 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4273004b00dca2d4e972130ff8b1d595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  hurtSfx: {fileID: 8300000, guid: ad7382498f6fe2540a46bf97634f70ec, type: 3}
+  deathSfx: {fileID: 0}
   currentHealth: 100
   maxHealth: 100
   iframesDurationMs: 500
   defense: 10
   healthBar: {fileID: 83398310}
+--- !u!82 &580749969
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580749961}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.5
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &619600082
 GameObject:
   m_ObjectHideFlags: 0
@@ -1877,7 +2129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 3
+  state: 4
   sprites:
   - {fileID: -4512729236205944664, guid: 10ca487953e554447ac09d051246952d, type: 3}
   - {fileID: -5573455744582887279, guid: 10ca487953e554447ac09d051246952d, type: 3}
@@ -1886,7 +2138,7 @@ MonoBehaviour:
   - {fileID: -4788476823661566636, guid: 10ca487953e554447ac09d051246952d, type: 3}
   - {fileID: 3974580466606960663, guid: 10ca487953e554447ac09d051246952d, type: 3}
   - {fileID: -5554250229902168988, guid: 10ca487953e554447ac09d051246952d, type: 3}
-  duration: 1
+  duration: 0.6
 --- !u!1 &692685806
 GameObject:
   m_ObjectHideFlags: 0
@@ -2250,6 +2502,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 475737936}
   - {fileID: 1831316406}
   - {fileID: 1947437064}
   - {fileID: 44949899}
@@ -2632,6 +2885,7 @@ Transform:
   - {fileID: 1638324042}
   - {fileID: 619600083}
   - {fileID: 345136688}
+  - {fileID: 1922354432}
   m_Father: {fileID: 580749967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &974274553
@@ -2654,6 +2908,7 @@ GameObject:
   - component: {fileID: 974274564}
   - component: {fileID: 974274565}
   - component: {fileID: 974274566}
+  - component: {fileID: 974274567}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2896,8 +3151,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3204c6e9c07590247a6ed69460cc624e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPhysics
+  atkSfx: {fileID: 8300000, guid: 170d0b0d31dd8c54cb197e5d4e39bdc4, type: 3}
   atkDamage: 10
-  atkDist: 0.5
+  atkDist: 1
 --- !u!114 &974274564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2910,6 +3166,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4273004b00dca2d4e972130ff8b1d595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  hurtSfx: {fileID: 8300000, guid: 069ef4b812880ce4a8f8d7011a993984, type: 3}
+  deathSfx: {fileID: 0}
   currentHealth: 100
   maxHealth: 100
   iframesDurationMs: 500
@@ -2935,6 +3193,7 @@ MonoBehaviour:
   - {fileID: 1357887426}
   - {fileID: 822700691}
   - {fileID: 744746550}
+  - {fileID: 1460450430}
 --- !u!114 &974274566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2952,6 +3211,103 @@ MonoBehaviour:
   kills: {fileID: 852137753}
   coins: {fileID: 2067748402}
   atk: {fileID: 1044437039}
+--- !u!82 &974274567
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974274553}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.56
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &980128793
 GameObject:
   m_ObjectHideFlags: 0
@@ -3164,8 +3520,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -130.90001, y: 229.3}
-  m_SizeDelta: {x: 14.2441, y: 16.8421}
+  m_AnchoredPosition: {x: -94.8, y: 230.4}
+  m_SizeDelta: {x: 31.5918, y: 16.842}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1044437039
 MonoBehaviour:
@@ -3312,7 +3668,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 3
+  state: 4
   sprites:
   - {fileID: -2864516320443489798, guid: 36c26af6493e2084bb3d7bbc6ddb841f, type: 3}
   - {fileID: -4557018752806375212, guid: 36c26af6493e2084bb3d7bbc6ddb841f, type: 3}
@@ -3526,6 +3882,55 @@ MonoBehaviour:
   - {fileID: -8938737929623036774, guid: 56bb0bf02bfe96e4baaab9d374f298ec, type: 3}
   - {fileID: 1224052569759916124, guid: 56bb0bf02bfe96e4baaab9d374f298ec, type: 3}
   duration: 0.7
+--- !u!1 &1460450428
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1460450429}
+  - component: {fileID: 1460450430}
+  m_Layer: 7
+  m_Name: Hurt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1460450429
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460450428}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -998.575, y: -999.00305, z: -999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 247546359}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1460450430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460450428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e5a4eda7b7187f4eb9f8dfb921a5dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
+  index: 0
+  state: 3
+  sprites:
+  - {fileID: 6374375613726006911, guid: 6f6832d54d34b7b429e11bedeb2bcc4f, type: 3}
+  duration: 0.1
 --- !u!1 &1532274366
 GameObject:
   m_ObjectHideFlags: 0
@@ -3571,7 +3976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 4
+  state: 5
   sprites:
   - {fileID: 7315072731564485286, guid: add9b2efcc84652498f862dbdb958860, type: 3}
   - {fileID: -4426376638548535748, guid: add9b2efcc84652498f862dbdb958860, type: 3}
@@ -3713,7 +4118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 3
+  state: 4
   sprites:
   - {fileID: -8202827640963373859, guid: 57b663e2097f8224581a2980c69d7933, type: 3}
   - {fileID: -4330141590107089047, guid: 57b663e2097f8224581a2980c69d7933, type: 3}
@@ -3725,7 +4130,7 @@ MonoBehaviour:
   - {fileID: 1425954299726288318, guid: 57b663e2097f8224581a2980c69d7933, type: 3}
   - {fileID: 922787857792203877, guid: 57b663e2097f8224581a2980c69d7933, type: 3}
   - {fileID: 5178838270350208600, guid: 57b663e2097f8224581a2980c69d7933, type: 3}
-  duration: 1
+  duration: 0.8
 --- !u!1 &1616582531
 GameObject:
   m_ObjectHideFlags: 0
@@ -3810,7 +4215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 3
+  state: 4
   sprites:
   - {fileID: -4885465403820583246, guid: e105b41ac753b3748b8eb120962dc0bd, type: 3}
   - {fileID: 714159002586540784, guid: e105b41ac753b3748b8eb120962dc0bd, type: 3}
@@ -3819,7 +4224,7 @@ MonoBehaviour:
   - {fileID: -301280052444656893, guid: e105b41ac753b3748b8eb120962dc0bd, type: 3}
   - {fileID: 2613070745431093251, guid: e105b41ac753b3748b8eb120962dc0bd, type: 3}
   - {fileID: 3161286735664444143, guid: e105b41ac753b3748b8eb120962dc0bd, type: 3}
-  duration: 1
+  duration: 0.6
 --- !u!4 &1638324042
 Transform:
   m_ObjectHideFlags: 0
@@ -3880,7 +4285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 3
+  state: 4
   sprites:
   - {fileID: -899448438787846524, guid: b450a2cd200e23f4bbac821e0f506f7c, type: 3}
   - {fileID: -642317338220732247, guid: b450a2cd200e23f4bbac821e0f506f7c, type: 3}
@@ -3934,7 +4339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
   index: 0
-  state: 4
+  state: 5
   sprites:
   - {fileID: -3499944936518720492, guid: 28e585a45eca1774bbd65b8f65e4c24f, type: 3}
   - {fileID: 2766055293292107051, guid: 28e585a45eca1774bbd65b8f65e4c24f, type: 3}
@@ -3949,6 +4354,55 @@ MonoBehaviour:
   - {fileID: 2748754730160506800, guid: 28e585a45eca1774bbd65b8f65e4c24f, type: 3}
   - {fileID: 4939873489552548844, guid: 28e585a45eca1774bbd65b8f65e4c24f, type: 3}
   duration: 1
+--- !u!1 &1922354431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1922354432}
+  - component: {fileID: 1922354433}
+  m_Layer: 7
+  m_Name: Hurt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1922354432
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922354431}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 923828312}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1922354433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922354431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e5a4eda7b7187f4eb9f8dfb921a5dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteSet
+  index: 0
+  state: 3
+  sprites:
+  - {fileID: -3163463401301888315, guid: e97641256910cb44fa36d508a6790866, type: 3}
+  duration: 0.1
 --- !u!1 &1947437063
 GameObject:
   m_ObjectHideFlags: 0

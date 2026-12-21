@@ -11,7 +11,7 @@ public class StatsManager : MonoBehaviour
     public TextMeshProUGUI coins;
     public TextMeshProUGUI atk;
 
-    public void SetStat(PlayerStat stat, string value)
+    public void SetStat(PlayerStat stat, float value)
     {
         TextMeshProUGUI text;
 
@@ -25,6 +25,6 @@ public class StatsManager : MonoBehaviour
             default: throw new System.Exception("Unhandled player stat value"); break;
         }
 
-        text.text = value;
+        text.text = value.ToString();
     }
 }

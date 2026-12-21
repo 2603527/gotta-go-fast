@@ -2,8 +2,12 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(SpriteManager))]
+//[RequireComponent(typeof(AudioSource))]
 public class HealthManager : MonoBehaviour
 {
+    public AudioClip hurtSfx;
+    public AudioClip deathSfx;
     public float currentHealth = 100f;
     public float maxHealth = 100f;
     public float iframesDurationMs = 500;
@@ -15,9 +19,17 @@ public class HealthManager : MonoBehaviour
     private RectTransform fill;
     private float barWidth;
     private long lastHit = -1;
+    private SpriteManager sprite;
+    private AudioSource audio;
+
+    void Awake()
+    {
+        sprite = GetComponent<SpriteManager>();
+    }
 
     void Start()
     {
+        audio = GetComponent<AudioSource>();
         background = healthBar.transform.Find("Background").GetComponent<Image>();
         fill = background.transform.Find("Fill").GetComponent<Image>().GetComponent<RectTransform>();
         currentHealth = maxHealth;
@@ -27,7 +39,11 @@ public class HealthManager : MonoBehaviour
 
     void Update()
     {
-        if (currentHealth <= 0) isDead = true;
+        if (currentHealth <= 0 && !isDead)
+        {
+            isDead = true;
+            if (deathSfx) audio.PlayOneShot(deathSfx);
+        }
         UpdateHealthBar();
     }
 
@@ -40,8 +56,13 @@ public class HealthManager : MonoBehaviour
     {
         if (lastHit == -1 || DateTimeOffset.Now.ToUnixTimeMilliseconds() - lastHit >= iframesDurationMs || ignoreIframes)
         {
-            currentHealth = Math.Max(0, currentHealth - damage);
+            currentHealth = Math.Max(0, currentHealth - (damage - (defense / damage)));
             lastHit = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+
+            // Show hurt sprite
+            sprite.Inject(SpriteState.Hurt, 2);
+
+            if (hurtSfx) audio.PlayOneShot(hurtSfx);
         }
     }
 

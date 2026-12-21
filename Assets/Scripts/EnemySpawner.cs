@@ -24,7 +24,7 @@ public class EnemySpawner : MonoBehaviour
             GameObject enemy = Instantiate(enemies[Random.Range(0, enemies.Count)]);
 
             // Spawn enemy at edge of camera
-            enemy.transform.position = new Vector3(camera.RightPos(), player.startPos.y + (enemy.GetComponent<SpriteRenderer>().bounds.size.y / 2), 0);
+            enemy.transform.position = new Vector3(Random.Range(0, 1) <= 0.5 ? camera.RightPos() : camera.LeftPos(), player.startPos.y + (enemy.GetComponent<SpriteRenderer>().bounds.size.y / 2), 0);
 
             created.Add(enemy);
 
