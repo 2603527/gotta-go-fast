@@ -98,12 +98,6 @@ public class EnemyLogic : MonoBehaviour
         {
             player.health.Damage(damage);
         }
-
-        // Check if enemy took damage from player
-        if (player.sprite.Is(SpriteState.Attack) && player.sprite.SpriteProgression() >= 0.5 && playerDist <= attackDist)
-        {
-            health.Damage(player.combat.atkDamage);
-        }
     }
 
     void Die()
@@ -114,5 +108,10 @@ public class EnemyLogic : MonoBehaviour
         sprite.Die();
         // Only play death anim once
         sprite.FreezeOnceFor(SpriteState.Die);
+    }
+
+    public bool IsDead()
+    {
+        return isDead;
     }
 }

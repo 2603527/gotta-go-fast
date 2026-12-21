@@ -8,6 +8,7 @@ public class HealthManager : MonoBehaviour
     public float maxHealth = 100f;
     public float iframesDurationMs = 500;
     private bool isDead = false;
+    public float defense = 10f;
 
     public GameObject healthBar;
     private Image background;
