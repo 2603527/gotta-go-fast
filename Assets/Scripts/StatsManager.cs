@@ -13,6 +13,7 @@ public class StatsManager : MonoBehaviour
     public TextMeshProUGUI kills;
     public TextMeshProUGUI coins;
     public TextMeshProUGUI atk;
+    public AudioClip increaseSfx;
     public GameObject increaseAlert;
     private TextMeshProUGUI statIncreaseText;
     private Image statIncreaseIcon;
@@ -81,6 +82,9 @@ public class StatsManager : MonoBehaviour
         // Set alert text & sprite
         statIncreaseText.text = "+" + value.ToString() + " " + stat.ToString();
         statIncreaseIcon.sprite = IconFromStat(stat);
+
+        // Play sfx
+        if (increaseSfx) GetComponent<AudioSource>().PlayOneShot(increaseSfx);
 
         // Start coroutine to hide alert
         if (hideAlert != null) StopCoroutine(hideAlert);
