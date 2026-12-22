@@ -19,7 +19,7 @@ public class InfiniteFloor : MonoBehaviour
     void Start()
     {
         floorWidth = upper.GetComponent<SpriteRenderer>().bounds.size.x;
-        floorY = player.startPos.y;
+        floorY = player.StartPos().y;
     }
 
     void Update()

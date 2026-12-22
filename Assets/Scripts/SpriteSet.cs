@@ -4,10 +4,11 @@ using UnityEngine;
 public class SpriteSet : MonoBehaviour
 {
     public int index = 0;
-    public SpriteState state;
     public List<Sprite> sprites = new List<Sprite>();
     public float duration = 0f;
+    public SpriteState state;
 
+    // Override state using name to avoid it changing whenever re-ordering
     void Awake()
     {
         if (name.Contains("Attack")) state = SpriteState.Attack;

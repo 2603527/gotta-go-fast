@@ -16,7 +16,7 @@ public class InfiniteBackground : MonoBehaviour
     void Start()
     {
         bgWidth = bgObject.GetComponent<SpriteRenderer>().bounds.size.x;
-        bgY = player.startPos.y;
+        bgY = player.StartPos().y;
     }
 
     void Update()

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(HealthManager))]
@@ -6,12 +7,29 @@ using UnityEngine;
 [RequireComponent(typeof(StatsManager))]
 public class PlayerConfig : MonoBehaviour
 {
-    public Vector3 startPos = new Vector3(0, 0, 0);
-    public SpriteManager sprite;
-    public HealthManager health;
-    public PlayerCombat combat;
+    public GameObject gameOver;
+    private Vector3 startPos = new Vector3(0, 0, 0);
+    private SpriteManager sprite;
+    private HealthManager health;
+    private PlayerCombat combat;
     private StatsManager stats;
-    private bool isDead = false;
+
+    public Vector3 StartPos()
+    {
+        return startPos;
+    }
+    public SpriteManager Sprite()
+    {
+        return sprite;
+    }
+    public HealthManager Health()
+    {
+        return health;
+    }
+    public StatsManager Stats()
+    {
+        return stats;
+    }
 
     void Start()
     {
@@ -27,24 +45,28 @@ public class PlayerConfig : MonoBehaviour
         // Kill if health goes to 0
         if (health.IsDead()) Die();
 
-        // Set atk, def, health
-        stats.SetStat(PlayerStat.Def, health.defense);
-        stats.SetStat(PlayerStat.Atk, combat.atkDamage);
-        stats.SetStat(PlayerStat.Health, health.currentHealth);
+        // Set atk, def, health (cast to int to truncate decimals)
+        stats.SetStat(PlayerStat.Def, (int)health.defense);
+        stats.SetStat(PlayerStat.Atk, (int)combat.atkDamage);
+        stats.SetStat(PlayerStat.Health, (int)health.currentHealth);
     }
 
     public void Die()
     {
         if (IsDead()) return;
-
-        isDead = true;
+        
+        // Set health to 0
+        health.Kill();
         sprite.Die();
         // Only play death anim once
         sprite.FreezeOnceFor(SpriteState.Die);
+
+        // Show game over screen
+        gameOver.SetActive(true);
     }
 
     public bool IsDead()
     {
-        return isDead;
+        return sprite.Is(SpriteState.Die);
     }
 }

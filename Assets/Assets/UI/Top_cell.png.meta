@@ -592,7 +592,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kill_count
+      name: kills
       rect:
         serializedVersion: 2
         x: 198
@@ -768,7 +768,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack
+      name: atk
       rect:
         serializedVersion: 2
         x: 71
@@ -3250,11 +3250,11 @@ TextureImporter:
       Top_cell_97: -4817619442799678955
       Top_cell_98: 2746183786583570138
       Top_cell_99: -7333405348703101661
-      attack: -4808796139379314541
+      atk: -4808796139379314541
       def: -7784450059359579686
       defense: 8125901203749967219
       health: 7371944413627713032
-      kill_count: 1217982907056990631
+      kills: 1217982907056990631
       weapon: -7415498825994192767
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

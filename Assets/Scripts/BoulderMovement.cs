@@ -18,7 +18,7 @@ public class BoulderMovement : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
 
         // Teleport to camera edge
-        rb.position = player.startPos + new Vector3(camera.LeftPos(), sprite.bounds.size.y / 2, 0);
+        rb.position = player.StartPos() + new Vector3(camera.LeftPos(), sprite.bounds.size.y / 2, 0);
     }
 
     void FixedUpdate()

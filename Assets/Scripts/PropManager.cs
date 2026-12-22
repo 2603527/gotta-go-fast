@@ -31,7 +31,7 @@ public class PropManager : MonoBehaviour
             prop.GetComponent<SpriteRenderer>().sprite = sprite;
             prop.GetComponent<SpriteRenderer>().sortingOrder = -1;
 
-            float groundY = player.startPos.y;
+            float groundY = player.StartPos().y;
             prop.transform.position = new Vector3(
                 camera.RightPos() - prop.GetComponent<SpriteRenderer>().bounds.min.x,
                 groundY,

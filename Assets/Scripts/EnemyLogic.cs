@@ -18,7 +18,6 @@ public class EnemyLogic : MonoBehaviour
     private HealthManager health;
     private SpriteState state = SpriteState.Idle;
     private Rigidbody2D rb;
-    private bool isDead = false;
 
     void Start()
     {
@@ -96,15 +95,14 @@ public class EnemyLogic : MonoBehaviour
         // Damage player if close enough & attack animation halfway
         if (sprite.Is(SpriteState.Attack) && sprite.SpriteProgression() >= 0.5 && playerDist <= attackDist)
         {
-            player.health.Damage(damage);
+            player.Health().Damage(damage);
         }
     }
 
     void Die()
     {
-        if (isDead) return;
+        if (IsDead()) return;
 
-        isDead = true;
         sprite.Die();
         // Only play death anim once
         sprite.FreezeOnceFor(SpriteState.Die);
@@ -112,6 +110,6 @@ public class EnemyLogic : MonoBehaviour
 
     public bool IsDead()
     {
-        return isDead;
+        return sprite.Is(SpriteState.Die);
     }
 }

@@ -47,13 +47,21 @@ public class HealthManager : MonoBehaviour
         UpdateHealthBar();
     }
 
+    public void Kill()
+    {
+        currentHealth = 0;
+    }
+
     public bool IsDead()
     {
         return isDead;
     }
 
-    public void Damage(float damage, bool ignoreIframes = false)
+    // Return true if died from damage, false otherwise
+    public bool Damage(float damage, bool ignoreIframes = false)
     {
+        if (isDead) return false;
+
         if (lastHit == -1 || DateTimeOffset.Now.ToUnixTimeMilliseconds() - lastHit >= iframesDurationMs || ignoreIframes)
         {
             currentHealth = Math.Max(0, currentHealth - (damage - (defense / damage)));
@@ -64,6 +72,24 @@ public class HealthManager : MonoBehaviour
 
             if (hurtSfx) audio.PlayOneShot(hurtSfx);
         }
+
+        if (currentHealth <= 0) return true;
+        return false;
+    }
+
+    public void BoostHealth(float value)
+    {
+        if (currentHealth == maxHealth) currentHealth += value;
+        maxHealth += value;
+    }
+
+    public void Heal(float value)
+    {
+        currentHealth = Math.Min(maxHealth, currentHealth + value);
+    }
+    public void BoostDef(float value)
+    {
+        defense += value;
     }
 
     void UpdateHealthBar()

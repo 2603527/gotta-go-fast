@@ -18,7 +18,7 @@ public class InfiniteScroller : MonoBehaviour
     void Start()
     {
         prefabWidth = prefab.GetComponent<SpriteRenderer>().bounds.size.x;
-        posY = player.startPos.y - yOffset;
+        posY = player.StartPos().y - yOffset;
     }
 
     void Update()
