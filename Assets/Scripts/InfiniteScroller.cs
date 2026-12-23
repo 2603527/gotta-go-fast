@@ -47,53 +47,40 @@ public class InfiniteScroller : MonoBehaviour
             }
         }
 
-        // Check that the current object extends to the end of the camera 
-        bool leftCover = false;
-        bool rightCover = false;
-
-        foreach (GameObject obj in objects)
+        if (objects.Count == 0)
         {
-            if (leftCover == false) leftCover = obj.transform.position.x + (prefabWidth / 2) >= cameraX + cameraBuffer;
-            if (rightCover == false) rightCover = obj.transform.position.x - (prefabWidth / 2) <= cameraX - cameraBuffer;
+            GameObject obj = Instantiate(prefab);
+            obj.transform.position = new Vector3(cameraX, posY, player.transform.position.z);
+            objects.Add(obj);
         }
-
-        if (!leftCover || !rightCover)
+        else
         {
-            if (objects.Count == 0)
+            // Check that the current object extends to the end of the camera  
+            float leftmostX = objects.Min(o => o.transform.position.x);
+            float rightmostX = objects.Max(o => o.transform.position.x);
+
+            float leftEdge = leftmostX - prefabWidth / 2f;
+            float rightEdge = rightmostX + prefabWidth / 2f;
+
+            bool coversLeft = leftEdge <= cameraLeft - cameraBuffer;
+            bool coversRight = rightEdge >= cameraRight + cameraBuffer;
+
+            if (!coversLeft || !coversRight)
             {
                 GameObject obj = Instantiate(prefab);
-                obj.transform.position = new Vector3(cameraX, posY, player.transform.position.z);
+
+                float newX = !coversLeft
+                    ? leftmostX - prefabWidth
+                    : rightmostX + prefabWidth;
+
+                obj.transform.position = new Vector3(
+                    newX,
+                    posY,
+                    player.transform.position.z
+                );
+
                 objects.Add(obj);
             }
-            else
-            {
-                float leftmostX = objects.Min(o => o.transform.position.x);
-                float rightmostX = objects.Max(o => o.transform.position.x);
-
-                float leftEdge = leftmostX - prefabWidth / 2f;
-                float rightEdge = rightmostX + prefabWidth / 2f;
-
-                bool coversLeft = leftEdge <= cameraLeft - cameraBuffer;
-                bool coversRight = rightEdge >= cameraRight + cameraBuffer;
-
-                if (!coversLeft || !coversRight)
-                {
-                    GameObject obj = Instantiate(prefab);
-
-                    float newX = !coversLeft
-                        ? leftmostX - prefabWidth
-                        : rightmostX + prefabWidth;
-
-                    obj.transform.position = new Vector3(
-                        newX,
-                        posY,
-                        player.transform.position.z
-                    );
-
-                    objects.Add(obj);
-                }
-            }
-
         }
     }
 }
